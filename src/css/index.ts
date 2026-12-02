@@ -2,6 +2,7 @@ import haAssistChip from './ha-assist-chip.css';
 import haBottomSheet from './ha-bottom-sheet.css';
 import haButtonToggleGroup from './ha-button-toggle-group.css';
 import haButton from './ha-button.css';
+import haCameraPlayer from './ha-camera-player.css';
 import haCardElevated from './ha-card-elevated.css';
 import haCardFilled from './ha-card-filled.css';
 import haCardOutlined from './ha-card-outlined.css';
@@ -64,6 +65,7 @@ export const implicitElements: Record<string, string> = {
 	'ha-button': haButton,
 	'ha-button-toggle-group': haButtonToggleGroup,
 	'ha-bottom-sheet': haBottomSheet,
+	'ha-camera-player': haCameraPlayer,
 	'ha-card': haCard,
 	'ha-config-info': haConfigInfo,
 	'ha-config-navigation-list': haConfigNavigationList,

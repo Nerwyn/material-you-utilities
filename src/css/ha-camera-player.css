@@ -1,0 +1,11 @@
+/* Fix display in mobile more-info dialog */
+:host([fill]) .player:not(.fullscreen) {
+	position: relative;
+}
+:host([fill]) .player:not(.fullscreen) .viewport {
+	container-type: normal;
+}
+:host([fill]) .player:not(.fullscreen) ha-camera-stream {
+	position: relative;
+	top: 0;
+}
