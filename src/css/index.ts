@@ -39,7 +39,6 @@ import haTopAppBarFixed from './ha-top-app-bar-fixed.css';
 import haUserBadge from './ha-user-badge.css';
 import homeAssistantMain from './home-assistant-main.css';
 import homeAssistant from './home-assistant.css';
-import hueLikeLightCard from './hue-like-light-card.css';
 import huiCardChild from './hui-card-child.css';
 import huiEntitiesCardEditor from './hui-entities-card-editor.css';
 import huiEntitiesToggle from './hui-entities-toggle.css';
@@ -109,7 +108,6 @@ export const implicitElements: Record<string, string> = {
 	'vertical-layout': huiLegacyView,
 	'grid-layout': huiLegacyView,
 	'hui-view-header': huiViewHeader,
-	'hue-like-light-card': hueLikeLightCard,
 	'supervisor-app-info': supervisorAppInfo,
 	'wa-dialog': waDialog,
 	'wa-drawer': waDrawer,
