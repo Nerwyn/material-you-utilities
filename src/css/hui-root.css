@@ -35,20 +35,21 @@ ha-tab-group-tab[active]::before {
 	margin: auto;
 	inset-inline-start: calc(50% + (var(--ha-sidebar-width, 0px) / 2));
 	translate: -50%;
-	transition: translate var(--md-sys-motion-duration-short1)
-		var(--md-sys-motion-easing-standard);
+	transition: translate var(--md-sys-motion-standard-spatial-fast);
 }
 ha-tab-group-tab[active]::before {
 	content: attr(aria-label);
 	display: var(--appbar-title-display-none, var(--appbar-title-display, none));
 	visibility: visible;
 	top: calc(
-		(var(--header-height) - var(--md-sys-typescale-title-large-line-height)) / 2
+		var(--safe-area-inset-top) +
+			(var(--header-height) - var(--md-sys-typescale-title-large-line-height)) /
+			2
 	);
 }
 :host([scrolled]) :not(:has(ha-icon-button-arrow-prev)) > .main-title,
 :host([scrolled]) :not(.edit-mode) ha-tab-group-tab[active]::before {
-	translate: -50% -150%;
+	translate: -50% calc(-1 * (var(--safe-area-inset-top) + 200%));
 }
 .edit-mode .main-title,
 :host([scrolled]) .edit-mode .main-title {
