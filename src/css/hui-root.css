@@ -1,17 +1,9 @@
-/* Make non subview headers transparent */
+/* Make non subview headers transparent except mobile status bar */
 .header:not(:has(ha-icon-button-arrow-prev ~ .main-title)) {
 	background-color: transparent;
 	pointer-events: none;
-}
-/* Mobile status bar color  */
-.header:not(:has(ha-icon-button-arrow-prev ~ .main-title))::before {
-	content: '';
-	display: block;
-	position: absolute;
-	width: 100%;
-	top: 0;
-	height: var(--safe-area-inset-top);
-	background-color: var(--md-sys-color-surface);
+	padding-top: 0;
+	border-top: solid var(--safe-area-inset-top) var(--md-sys-color-surface);
 }
 
 /* Make subview headers match background until scrolled */
