@@ -3,7 +3,7 @@
 	background-color: transparent;
 	pointer-events: none;
 	padding-top: 0;
-	border-top: solid var(--safe-area-inset-top) var(--md-sys-color-surface);
+	border-top: var(--safe-area-inset-top) solid var(--md-sys-color-surface);
 }
 
 /* Make subview headers match background until scrolled */
