@@ -24,48 +24,53 @@
 	cursor: pointer;
 }
 
-/* Inactive track */
+/* Inactive track only after thumb */
 #track {
+	background: transparent;
+	border-radius: var(--md-sys-shape-corner-small);
+	overflow-x: clip;
+	container-type: inline-size;
+}
+#indicator::before {
+	content: '';
+	position: relative;
+	display: block;
 	background: var(
 		--ha-slider-track-color,
 		var(--md-sys-color-secondary-container)
 	);
-	border-radius: var(--md-sys-shape-corner-small);
-}
-
-/* Inactive track inner corner shape */
-#indicator::after {
-	content: '';
-	position: absolute;
-	inset-inline-end: -18px;
 	height: var(--ha-slider-track-size);
-	width: 6px;
-	border-radius: 2px;
-	box-shadow: -4px 0 0 3px var(--ha-slider-thumb-negative-color);
-	transition: inset-inline-end var(--md-sys-motion-expressive-spatial-default);
+	width: calc(100cqw - 100% + var(--inactive-track-offset));
+	inset-inline-end: calc(var(--inactive-track-offset) - 100%);
+	border-start-start-radius: 2px;
+	border-end-start-radius: 2px;
+	border-start-end-radius: var(--md-sys-shape-corner-small);
+	border-end-end-radius: var(--md-sys-shape-corner-small);
+
+	--inactive-track-offset: -12px;
 }
 
 /* Active track */
 #indicator {
 	background: var(--ha-slider-indicator-color, var(--md-sys-color-primary));
-	border-top-left-radius: var(--md-sys-shape-corner-small);
-	border-bottom-left-radius: var(--md-sys-shape-corner-small);
-	border-top-right-radius: 2px;
-	border-bottom-right-radius: 2px;
-	box-shadow: 4px 0 0 var(--ha-slider-thumb-negative-color);
+	border-start-start-radius: var(--md-sys-shape-corner-small);
+	border-end-start-radius: var(--md-sys-shape-corner-small);
+	border-start-end-radius: 2px;
+	border-end-end-radius: 2px;
 	margin-inline-end: var(--md-slider-indicator-margin-inline-end, 6px);
 	transition: var(--md-slider-transition, var(--indicator-transition));
 
 	--indicator-transition:
 		right var(--md-sys-motion-expressive-spatial-default),
 		left var(--md-sys-motion-expressive-spatial-default),
+		inset-inline-end var(--md-sys-motion-expressive-spatial-default),
 		margin-inline-end var(--md-sys-motion-expressive-spatial-default);
 }
 
 /* Thumb negative area */
 #thumb {
 	overflow: visible;
-	background: var(--ha-slider-thumb-negative-color);
+	background: transparent;
 	border-radius: 0;
 	transition: var(--md-slider-transition, var(--thumb-transition));
 
@@ -112,9 +117,9 @@
 #slider:has(~ #tooltip[open]) #indicator {
 	margin-inline-end: var(--md-slider-indicator-margin-inline-end, 4px);
 }
-#slider:focus-visible #indicator::after,
-#slider:has(~ #tooltip[open]) #indicator::after {
-	inset-inline-end: -14px;
+#slider:focus-visible #indicator::before,
+#slider:has(~ #tooltip[open]) #indicator::before {
+	--inactive-track-offset: -8px;
 }
 
 /* Thumb focus ring */

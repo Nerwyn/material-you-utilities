@@ -12,11 +12,6 @@ wa-dialog::part(dialog) {
 		max-width var(--md-sys-motion-expressive-spatial-fast);
 }
 
-/* Fix slider thumb background color */
-wa-dialog::part(body) {
-	--ha-slider-thumb-negative-color: var(--ha-dialog-surface-background);
-}
-
 /* Apply full-screen dialog styles */
 @media (max-width: 450px), (max-height: 500px) {
 	:host([type='standard']) wa-dialog::part(dialog) {

@@ -1,6 +1,5 @@
-/* Make sliders use card background color for handle and fix card-background-color */
+/* Fix card-background-color */
 :host {
-	--ha-slider-thumb-negative-color: var(--ha-card-background);
 	--card-background-color: var(--ha-card-background);
 }
 
