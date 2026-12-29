@@ -3,7 +3,7 @@
 body {
 	--ha-card-background: transparent;
 	--ha-card-box-shadow: var(--md-sys-elevation-level0);
-	--ha-card-border-width: 0;
+	--ha-card-border-width: 0px;
 	--ha-card-border-color: transparent;
 	--ha-card-backdrop-filter: none;
 }
