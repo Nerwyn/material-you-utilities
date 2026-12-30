@@ -77,7 +77,8 @@
 
 	--thumb-transition:
 		width var(--md-sys-motion-expressive-spatial-default),
-		left var(--md-sys-motion-expressive-spatial-default);
+		left var(--md-sys-motion-expressive-spatial-default),
+		right var(--md-sys-motion-expressive-spatial-default);
 }
 
 /* Thumb */

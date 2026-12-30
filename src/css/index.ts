@@ -52,6 +52,7 @@ import huiRootShowAppbarTitle from './hui-root-show-appbar-title.css';
 import huiRoot from './hui-root.css';
 import huiSectionsView from './hui-sections-view.css';
 import huiViewHeader from './hui-view-header.css';
+import moreInfoMediaPlayer from './more-info-media_player.css';
 import supervisorAppInfo from './supervisor-app-info.css';
 import waDialog from './wa-dialog.css';
 import waDrawer from './wa-drawer.css';
@@ -80,6 +81,7 @@ export const implicitElements: Record<string, string> = {
 	'ha-list-selectable-virtualized': haPickerComboBox, // Appears within ha-picker-combo-box
 	'ha-markdown': haMarkdown,
 	'ha-media-player-browse': haMediaPlayerBrowse,
+	'more-info-media_player': moreInfoMediaPlayer,
 	'ha-menu-button': haMenuButton,
 	'ha-picker-combo-box': haPickerComboBox,
 	'ha-radio-option': haRadioOption,

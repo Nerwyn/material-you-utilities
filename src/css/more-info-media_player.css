@@ -1,0 +1,4 @@
+/* Fix rtl language sliders */
+:host(:dir(rtl)) ha-slider {
+	direction: rtl;
+}
