@@ -299,6 +299,7 @@ export class MaterialYouPanel extends LitElement {
 				);
 
 				--width: min(600px, calc(100% - 36px));
+				--footer-height: 0px;
 			}
 
 			.header {
