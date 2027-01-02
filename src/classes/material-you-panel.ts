@@ -9,6 +9,7 @@ import {
 	buildAlertBox,
 	createLabelRegistryEntry,
 	fetchLabelRegistry,
+	importEditorFeatures,
 } from '../utils/panel';
 
 export class MaterialYouPanel extends LitElement {
@@ -286,6 +287,11 @@ export class MaterialYouPanel extends LitElement {
 		this.darkModeIndex = this.darkModes.indexOf(
 			this.hass.themes.darkMode ? 'dark' : 'light',
 		);
+	}
+
+	connectedCallback() {
+		super.connectedCallback();
+		importEditorFeatures();
 	}
 
 	static get styles() {

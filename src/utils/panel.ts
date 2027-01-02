@@ -150,3 +150,15 @@ export function buildAlertBox(
 ) {
 	return html`<ha-alert .title="${title}" .alertType="${type}"></ha-alert>`;
 }
+
+export async function importEditorFeatures() {
+	if (customElements.get('ha-selector')) {
+		return;
+	}
+	if (!helpers) {
+		helpers = await window.loadCardHelpers();
+	}
+
+	const card = helpers.createCardElement({ type: 'entities', entities: [] });
+	await card.constructor.getConfigElement();
+}

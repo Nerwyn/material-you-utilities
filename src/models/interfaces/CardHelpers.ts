@@ -1,4 +1,4 @@
-import { TemplateResult } from 'lit';
+import { LitElement, TemplateResult } from 'lit';
 
 /**
  * https://github.com/home-assistant/frontend/blob/dev/src/panels/lovelace/custom-card-helpers.ts
@@ -53,6 +53,8 @@ export interface CardHelpers {
 	 * @param {string} type
 	 */
 	importMoreInfoControl: (type: string) => Promise<void>;
+
+	createCardElement: (config: LovelaceCardConfig) => LovelaceElement;
 }
 
 export interface EnterCodeDialogParams {
@@ -93,4 +95,18 @@ export interface PromptDialogParams extends BaseDialogBoxParams {
 	cancel?: () => void;
 	inputMin?: number | string;
 	inputMax?: number | string;
+}
+
+export interface LovelaceCardConfig {
+	type: string;
+	[key: string]: any; // eslint-disable-line @typescript-eslint/no-explicit-any
+}
+
+interface LovelaceElement extends LitElement {
+	constructor: LovelaceElementConstructor;
+}
+
+interface LovelaceElementConstructor {
+	new (): LovelaceElement;
+	getConfigElement: () => Promise<void>;
 }
